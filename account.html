@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки аккаунта - SyncCalendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="google-signin-client_id" content="YOUR_CLIENT_ID">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="account-app">
+        <!-- Header -->
+        <header class="calendar-header">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <div class="logo">📅</div>
+                    <span>SyncCalendar</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-home" onclick="goToHomePage()">
+                        <span class="btn-icon">🏠</span>
+                        Главная
+                    </button>
+                    <button class="btn-calendar" onclick="goToCalendar()">
+                        <span class="btn-icon">📅</span>
+                        Календарь
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-avatar-btn" id="userAvatarBtn">
+                            <div class="user-avatar-sm" id="headerUserAvatar">👤</div>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="account-main">
+            <div class="account-container">
+                <!-- Sidebar Navigation -->
+                <aside class="account-sidebar">
+                    <div class="sidebar-header">
+                        <div class="user-card-large">
+                            <div class="user-avatar-large" id="accountUserAvatar">👤</div>
+                            <div class="user-info-large">
+                                <h2 class="user-name-large" id="accountUserName">Демо-режим</h2>
+                                <p class="user-email-large" id="accountUserEmail">demo@example.com</p>
+                                <div class="account-badge" id="accountBadge">
+                                    <span class="badge-demo">🚀 Демо-режим</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="sidebar-nav">
+                        <a href="#profile" class="nav-item active" data-tab="profile">
+                            <span class="nav-icon">👤</span>
+                            Профиль
+                        </a>
+                        <a href="#calendar-sync" class="nav-item" data-tab="calendar-sync">
+                            <span class="nav-icon">🔄</span>
+                            Синхронизация
+                        </a>
+                        <a href="#notifications" class="nav-item" data-tab="notifications">
+                            <span class="nav-icon">🔔</span>
+                            Уведомления
+                        </a>
+                        <a href="#security" class="nav-item" data-tab="security">
+                            <span class="nav-icon">🔒</span>
+                            Безопасность
+                        </a>
+                        <a href="#preferences" class="nav-item" data-tab="preferences">
+                            <span class="nav-icon">⚙️</span>
+                            Настройки
+                        </a>
+                        <a href="#help" class="nav-item" data-tab="help">
+                            <span class="nav-icon">❓</span>
+                            Помощь
+                        </a>
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <button class="btn-logout-full" onclick="googleAuth.signOut()">
+                            <span class="btn-icon">🚪</span>
+                            Выйти из аккаунта
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="account-content">
+                    <!-- Profile Tab -->
+                    <div class="content-tab active" id="profile-tab">
+                        <div class="tab-header">
+                            <h1>Профиль пользователя</h1>
+                            <p>Управление основной информацией вашего аккаунта</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Основная информация</h3>
+                                    <p>Личные данные и контактная информация</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label for="userName">Имя и фамилия</label>
+                                        <input type="text" id="userName" placeholder="Введите ваше имя" value="Демо Пользователь">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userEmail">Email адрес</label>
+                                        <input type="email" id="userEmail" placeholder="your@email.com" value="demo@synccalendar.com" readonly>
+                                        <small class="form-hint">Email используется для входа и не может быть изменен</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="userPhone">Телефон</label>
+                                        <input type="tel" id="userPhone" placeholder="+7 (999) 999-99-99">
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-secondary">Отмена</button>
+                                    <button class="btn-primary">Сохранить изменения</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Аватар профиля</h3>
+                                    <p>Изображение будет отображаться в вашем профиле</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="avatar-upload">
+                                        <div class="avatar-preview">
+                                            <div class="avatar-image" id="avatarPreview">👤</div>
+                                        </div>
+                                        <div class="avatar-controls">
+                                            <button class="btn-secondary">
+                                                <span class="btn-icon">📷</span>
+                                                Загрузить фото
+                                            </button>
+                                            <button class="btn-text">
+                                                Удалить
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-hint">
+                                        Рекомендуемый размер: 256×256 пикселей. Форматы: JPG, PNG, GIF.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Часовой пояс</h3>
+                                    <p>Настройка отображения времени в календаре</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label for="timezone">Ваш часовой пояс</label>
+                                        <select id="timezone">
+                                            <option value="Europe/Moscow" selected>Москва (UTC+3)</option>
+                                            <option value="Europe/Kaliningrad">Калининград (UTC+2)</option>
+                                            <option value="Asia/Yekaterinburg">Екатеринбург (UTC+5)</option>
+                                            <option value="Asia/Novosibirsk">Новосибирск (UTC+7)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-primary">Применить</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Sync Tab -->
+                    <div class="content-tab" id="calendar-sync-tab">
+                        <div class="tab-header">
+                            <h1>Синхронизация календарей</h1>
+                            <p>Управление подключенными календарями и настройками синхронизации</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Google Calendar</h3>
+                                    <p>Подключение и настройка синхронизации с Google</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="sync-status" id="googleSyncStatus">
+                                        <div class="status-indicator disconnected">
+                                            <div class="status-dot"></div>
+                                            <span>Не подключен</span>
+                                        </div>
+                                        <p class="status-description">
+                                            Подключите ваш Google Calendar для автоматической синхронизации событий
+                                        </p>
+                                    </div>
+                                    <div class="sync-actions">
+                                        <button class="btn-primary" onclick="connectGoogleCalendar()">
+                                            <span class="btn-icon">G</span>
+                                            Подключить Google Calendar
+                                        </button>
+                                        <button class="btn-secondary" onclick="syncNow()">
+                                            <span class="btn-icon">🔄</span>
+                                            Синхронизировать сейчас
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Выбранные календари</h3>
+                                    <p>Управление отображаемыми календарями</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="calendar-selection" id="calendarSelection">
+                                        <div class="calendar-option">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span class="checkmark"></span>
+                                                <span class="calendar-color" style="background: #4285f4"></span>
+                                                <span class="calendar-name">Основной календарь</span>
+                                            </label>
+                                        </div>
+                                        <div class="no-calendars" id="noGoogleCalendars">
+                                            <p>Нет подключенных Google календарей</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Настройки синхронизации</h3>
+                                    <p>Параметры автоматической синхронизации</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Автоматическая синхронизация</strong>
+                                                <small>Синхронизировать события каждые 15 минут</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Уведомления о конфликтах</strong>
+                                                <small>Предупреждать о конфликтующих событиях</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Синхронизировать только рабочие дни</strong>
+                                                <small>Исключить выходные из синхронизации</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Tab -->
+                    <div class="content-tab" id="notifications-tab">
+                        <div class="tab-header">
+                            <h1>Уведомления</h1>
+                            <p>Настройка оповещений о событиях и напоминаний</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Напоминания о событиях</h3>
+                                    <p>Когда и как уведомлять о предстоящих событиях</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label>Стандартное напоминание</label>
+                                        <select>
+                                            <option value="0">Не напоминать</option>
+                                            <option value="5">За 5 минут</option>
+                                            <option value="15" selected>За 15 минут</option>
+                                            <option value="30">За 30 минут</option>
+                                            <option value="60">За 1 час</option>
+                                            <option value="1440">За 1 день</option>
+                                        </select>
+                                    </div>
+                                    <div class="reminder-options">
+                                        <h4>Дополнительные напоминания</h4>
+                                        <div class="reminder-list">
+                                            <div class="reminder-item">
+                                                <select>
+                                                    <option value="10">За 10 минут</option>
+                                                    <option value="30">За 30 минут</option>
+                                                </select>
+                                                <button class="btn-text danger">Удалить</button>
+                                            </div>
+                                        </div>
+                                        <button class="btn-text">
+                                            <span class="btn-icon">+</span>
+                                            Добавить напоминание
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Способы уведомлений</h3>
+                                    <p>Выберите как получать уведомления</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Браузерные уведомления</strong>
+                                                <small>Показывать уведомления в браузере</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Email уведомления</strong>
+                                                <small>Отправлять уведомления на email</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Push-уведомления</strong>
+                                                <small>Получать уведомления на телефон</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Типы уведомлений</h3>
+                                    <p>Какие события отслеживать</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Новые приглашения</strong>
+                                                <small>Уведомлять о новых приглашениях на события</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Изменения событий</strong>
+                                                <small>Уведомлять об изменениях в событиях</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Отмененные события</strong>
+                                                <small>Уведомлять об отмене событий</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="content-tab" id="security-tab">
+                        <div class="tab-header">
+                            <h1>Безопасность</h1>
+                            <p>Настройки безопасности и управление сессиями</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Смена пароля</h3>
+                                    <p>Обновите ваш пароль для повышения безопасности</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label for="currentPassword">Текущий пароль</label>
+                                        <input type="password" id="currentPassword" placeholder="Введите текущий пароль">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="newPassword">Новый пароль</label>
+                                        <input type="password" id="newPassword" placeholder="Введите новый пароль">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirmPassword">Подтвердите пароль</label>
+                                        <input type="password" id="confirmPassword" placeholder="Повторите новый пароль">
+                                    </div>
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill" style="width: 0%"></div>
+                                        </div>
+                                        <span class="strength-text">Введите пароль</span>
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-primary" disabled>Обновить пароль</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Активные сессии</h3>
+                                    <p>Управление устройствами с доступом к вашему аккаунту</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="sessions-list">
+                                        <div class="session-item current">
+                                            <div class="session-info">
+                                                <div class="session-device">
+                                                    <span class="device-icon">💻</span>
+                                                    <div class="device-details">
+                                                        <strong>Windows • Chrome</strong>
+                                                        <small>Текущая сессия • Москва, Россия</small>
+                                                    </div>
+                                                </div>
+                                                <div class="session-time">
+                                                    Активно сейчас
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="session-item">
+                                            <div class="session-info">
+                                                <div class="session-device">
+                                                    <span class="device-icon">📱</span>
+                                                    <div class="device-details">
+                                                        <strong>iPhone • Safari</strong>
+                                                        <small>Последний вход: 2 дня назад</small>
+                                                    </div>
+                                                </div>
+                                                <div class="session-time">
+                                                    2 дня назад
+                                                </div>
+                                            </div>
+                                            <button class="btn-text danger">Завершить</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-secondary">Завершить все другие сессии</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Двухфакторная аутентификация</h3>
+                                    <p>Дополнительная защита вашего аккаунта</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="security-status">
+                                        <div class="status-indicator disabled">
+                                            <div class="status-dot"></div>
+                                            <span>Отключена</span>
+                                        </div>
+                                        <p class="status-description">
+                                            Добавьте дополнительный уровень безопасности к вашему аккаунту
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-primary">Включить 2FA</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Tab -->
+                    <div class="content-tab" id="preferences-tab">
+                        <div class="tab-header">
+                            <h1>Настройки приложения</h1>
+                            <p>Персонализация внешнего вида и поведения календаря</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Внешний вид</h3>
+                                    <p>Настройте тему и отображение календаря</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label>Тема оформления</label>
+                                        <div class="theme-options">
+                                            <label class="theme-option">
+                                                <input type="radio" name="theme" value="light" checked>
+                                                <div class="theme-preview light">
+                                                    <div class="theme-demo">
+                                                        <div class="demo-header"></div>
+                                                        <div class="demo-content"></div>
+                                                    </div>
+                                                </div>
+                                                <span>Светлая</span>
+                                            </label>
+                                            <label class="theme-option">
+                                                <input type="radio" name="theme" value="dark">
+                                                <div class="theme-preview dark">
+                                                    <div class="theme-demo">
+                                                        <div class="demo-header"></div>
+                                                        <div class="demo-content"></div>
+                                                    </div>
+                                                </div>
+                                                <span>Темная</span>
+                                            </label>
+                                            <label class="theme-option">
+                                                <input type="radio" name="theme" value="auto">
+                                                <div class="theme-preview auto">
+                                                    <div class="theme-demo">
+                                                        <div class="demo-header"></div>
+                                                        <div class="demo-content"></div>
+                                                    </div>
+                                                </div>
+                                                <span>Системная</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Компактный вид</strong>
+                                                <small>Показывать больше информации в ограниченном пространстве</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Поведение календаря</h3>
+                                    <p>Настройки отображения и взаимодействия</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label>Начало недели</label>
+                                        <select>
+                                            <option value="monday" selected>Понедельник</option>
+                                            <option value="sunday">Воскресенье</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Формат времени</label>
+                                        <select>
+                                            <option value="24" selected>24-часовой (14:30)</option>
+                                            <option value="12">12-часовой (2:30 PM)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label large">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="checkbox-content">
+                                                <strong>Показывать выходные</strong>
+                                                <small>Отображать субботу и воскресенье в календаре</small>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Язык и регион</h3>
+                                    <p>Настройки локализации</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="form-group">
+                                        <label for="language">Язык интерфейса</label>
+                                        <select id="language">
+                                            <option value="ru" selected>Русский</option>
+                                            <option value="en">English</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="date-format">Формат даты</label>
+                                        <select id="date-format">
+                                            <option value="dd.mm.yyyy" selected>DD.MM.YYYY</option>
+                                            <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                            <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-primary">Применить настройки</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Help Tab -->
+                    <div class="content-tab" id="help-tab">
+                        <div class="tab-header">
+                            <h1>Помощь и поддержка</h1>
+                            <p>Найдите ответы на ваши вопросы и получите помощь</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Частые вопросы</h3>
+                                    <p>Популярные вопросы и ответы</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="faq-list">
+                                        <div class="faq-item">
+                                            <div class="faq-question">
+                                                Как подключить Google Calendar?
+                                            </div>
+                                            <div class="faq-answer">
+                                                Перейдите в раздел "Синхронизация" и нажмите "Подключить Google Calendar". 
+                                                Следуйте инструкциям для авторизации.
+                                            </div>
+                                        </div>
+                                        <div class="faq-item">
+                                            <div class="faq-question">
+                                                Как создавать события?
+                                            </div>
+                                            <div class="faq-answer">
+                                                Нажмите кнопку "Новое событие" в календаре или кликните на нужный день 
+                                                для быстрого создания события.
+                                            </div>
+                                        </div>
+                                        <div class="faq-item">
+                                            <div class="faq-question">
+                                                Данные синхронизируются в реальном времени?
+                                            </div>
+                                            <div class="faq-answer">
+                                                Да, изменения синхронизируются автоматически каждые 15 минут, 
+                                                либо вы можете запустить синхронизацию вручную.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>Техническая поддержка</h3>
+                                    <p>Свяжитесь с нашей службой поддержки</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="support-options">
+                                        <div class="support-option">
+                                            <div class="support-icon">📧</div>
+                                            <div class="support-info">
+                                                <strong>Email поддержка</strong>
+                                                <p>support@synccalendar.com</p>
+                                                <small>Ответ в течение 24 часов</small>
+                                            </div>
+                                        </div>
+                                        <div class="support-option">
+                                            <div class="support-icon">💬</div>
+                                            <div class="support-info">
+                                                <strong>Чат поддержки</strong>
+                                                <p>Telegram: @synccalendar_support</p>
+                                                <small>Онлайн с 9:00 до 18:00</small>
+                                            </div>
+                                        </div>
+                                        <div class="support-option">
+                                            <div class="support-icon">📚</div>
+                                            <div class="support-info">
+                                                <strong>Документация</strong>
+                                                <p>Руководство пользователя</p>
+                                                <small>Подробные инструкции и примеры</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-card">
+                                <div class="setting-header">
+                                    <h3>О приложении</h3>
+                                    <p>Информация о версии и лицензии</p>
+                                </div>
+                                <div class="setting-content">
+                                    <div class="about-info">
+                                        <div class="about-item">
+                                            <span class="about-label">Версия:</span>
+                                            <span class="about-value">1.0.0</span>
+                                        </div>
+                                        <div class="about-item">
+                                            <span class="about-label">Лицензия:</span>
+                                            <span class="about-value">Бесплатная</span>
+                                        </div>
+                                        <div class="about-item">
+                                            <span class="about-label">Последнее обновление:</span>
+                                            <span class="about-value">Декабрь 2024</span>
+                                        </div>
+                                        <div class="about-item">
+                                            <span class="about-label">Разработчик:</span>
+                                            <span class="about-value">SyncCalendar Team</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setting-actions">
+                                    <button class="btn-secondary">Проверить обновления</button>
+                                    <button class="btn-text">Политика конфиденциальности</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script src="auth.js"></script>
+    <script src="account.js"></script>
+    
+    <script>
+        function goToHomePage() {
+            window.location.href = 'index.html';
+        }
+
+        function goToCalendar() {
+            window.location.href = 'calendar.html';
+        }
+
+        function connectGoogleCalendar() {
+            if (typeof googleAuth !== 'undefined') {
+                googleAuth.authenticate();
+            }
+        }
+
+        function syncNow() {
+            if (typeof calendarApp !== 'undefined') {
+                calendarApp.syncWithGoogle();
+            }
+        }
+    </script>
+</body>
+</html>
